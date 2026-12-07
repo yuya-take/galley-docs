@@ -29,7 +29,6 @@ argument-hint: "[--base <branch>]"
 2. 今いるブランチが `<base>` 以外で、その PR が `MERGED`（`gh pr view <ブランチ名> --json state -q .state`）なら、切り替え後に削除する対象として控える。未コミット変更がある場合は切り替えずにユーザーに確認する
 3. `git switch <base>` → `git pull --ff-only`
 4. 控えたブランチを `git branch -d` で削除する（squash / rebase マージで失敗した場合は、PR が `MERGED` であることを確認済みなので `git branch -D`）
-5. 結果を簡潔に報告
 
 ### Case B: 補助Worktree
 
@@ -49,7 +48,6 @@ argument-hint: "[--base <branch>]"
    - PR が `MERGED` の場合は squash / rebase マージで `-d` が失敗するため `git branch -D` を使う
    - それ以外で削除に失敗した場合は強制削除せず、そのまま残してユーザーに報告
 5. `git switch <base>` → `git pull --ff-only`
-6. 結果を簡潔に報告（削除したWorktree/ブランチ、`<base>` の更新）
 
 #### B-2: 作業中 → 対話モードで確認
 

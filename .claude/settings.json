@@ -51,11 +51,18 @@
     "ask": [
       "Bash(git checkout -- *)",
       "Bash(git checkout .)",
-      "Bash(git restore *)",
       "Bash(git reset --hard*)",
       "Bash(git clean *)",
       "Bash(git push --force*)",
-      "Bash(git push -f*)"
+      "Bash(git push -f*)",
+      "Bash(git restore .)",
+      "Bash(git restore * .)",
+      "Bash(git restore :/)",
+      "Bash(git restore * :/)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(git push *--no-verify*)",
+      "Bash(git rebase -i*)",
+      "Bash(git rebase --interactive*)"
     ]
   },
   "hooks": {
