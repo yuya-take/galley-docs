@@ -8,6 +8,11 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+    ignore:
+      # 2026-12-05 に HashiCorp の CI から GitHub のトークンとリリースの署名鍵が持ち出されたと報告されている。
+      # それより後に出る hashicorp/* のアクションを PR に入れないよう、更新を止める。
+      # HashiCorp が認証情報の入れ替えを公表したら外す
+      - dependency-name: "hashicorp/*"
 
   - package-ecosystem: cargo
     directory: /
