@@ -6,14 +6,18 @@
     "rust"
   ],
   "files": {
-    "skills/dev/SKILL.md": "4f3ebb7370c3c39a9737928c154712f20313b0c53c272da9e7c9a0057d37cc9a",
-    "skills/explain/SKILL.md": "bcc5e4569ba5575775fa0c85be4991b3c826726385cbb13aae20a69e6bc13b98",
-    "skills/issue-create/SKILL.md": "10214cfd42d156e5fa23c1a40616535f74388980154a9c7479ab63d0c89c4c7d",
-    "skills/issue-refine/SKILL.md": "79802d52f5d43a2526c035bc7d17a529d79c9be4e39343c154dbbe1aad709ca9",
-    "skills/orchestrate/SKILL.md": "fde5b91d43a25621902b31d4e42d4fe7ea9c6df510be63b2f96233bcb108d8b7",
+    "skills/dev/SKILL.md": "fd430fa2f39cd3a7e41852804bcefcf409e0389ebbe9da459232ef20d9505aeb",
+    "skills/explain/SKILL.md": "71d3ee6365c308693441c2a230abeb2f904fbc2f482451a517aafdfeebfd0ff9",
+    "skills/issue-create/SKILL.md": "20ba88031360ad900352705f66475520166e2145046f5be4a346e29ee79738f1",
+    "skills/issue-refine/SKILL.md": "a21b141463f42cca27ffd7b62d755cd33d197f85332c3cd633028aacdf960483",
+    "skills/orchestrate/SKILL.md": "c0e2fe02e111101bfeb421b48df75779650fa4ea966954f9723473d109d36d77",
+    "skills/orchestrate/finish.md": "c325d750775b0c2bf2eaafc4cbe8af9f47e087a020b8059400eb20ce9a1b1b84",
+    "skills/orchestrate/resume.md": "479a445516dcc9bb5da62c83a8564f916468db08487c4206bad09a3c2ce3f24d",
+    "skills/orchestrate/status.sh": "fb89c53667173275ad43307f6236550ae9b72459f9dc3d61f2828c91136d4881",
+    "skills/orchestrate/usage.py": "c2318b96405c12c3bbbd3af93b1089277b1db77d68532e5ef4d44e6ea5363468",
     "skills/pr/SKILL.md": "3b26ea5b8fc8a2d7d1e81541dff86625849311e08601567a62bcf54f137635b2",
-    "skills/setup/SKILL.md": "112e90ee0d7008dfe0cea96263753434b4a51ced0c82ac2954a78f881a23ef78",
+    "skills/setup/SKILL.md": "0e48399e4867c3755b6b09ffb255bacb466c4ddf1bffb5718d8483937f9a2f8c",
     "skills/skill-create/SKILL.md": "245b7a12ee1eaa45be2250643afe9be2bea9b8cec0b8c85d925c96f0b632a596",
-    "skills/sync/SKILL.md": "8efad1dfbedd1cdbc9954777d9913ba45d5d8957054fc57e8368f61e73797835"
+    "skills/sync/SKILL.md": "d288621eb8f318fc8133896802f8147f9ba2ca0c96fb50999181f861c160a73a"
   }
 }

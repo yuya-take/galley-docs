@@ -35,6 +35,7 @@ disable-model-invocation: true
   - `.gitignore` に `.claude/worktrees/` が無ければ追加を提案する
   - テストや起動に必要な gitignore 済みファイル（`.env` など）があれば、リポジトリルートに `.worktreeinclude`（`.gitignore` と同じ書式）を作って列挙するよう提案する
   - `.claude/` の agents / skills / rules が git にコミットされていないと、Worktree 側には存在しない。コミットされていなければ、コミットを提案する（`settings.local.json` は除く）
+- **Expo**: `package.json` の依存に `expo` があれば、Expo 公式のプラグイン（`expo@claude-plugins-official`）が入っているかを `claude plugin list` で確かめる。無ければ、Expo のディレクトリで `npx --yes @expo/agent-cli@latest agents:setup --project --agent claude-code` を実行することを提案する。Expo の API や EAS の使い方は、このリポジトリの pack ではなく公式のスキルが扱うため。実行はユーザーの承認を得てからにする（`AGENTS.md` と `CLAUDE.md` に追記し、プロジェクトの設定に公式のプラグインを登録するため）
 
 ## 3. プロジェクト構造の解析
 
@@ -65,7 +66,7 @@ disable-model-invocation: true
 
 承認後、`.claude/` 配下を Read → Edit で更新する（一括 `sed` は使わない。ファイルごとに文脈が違うため）。ユーザーが手で編集した箇所は残し、変える前に差分を確認する。
 
-- **rules の `paths:`**: `clean-architecture.md`、`database.md`、`frontend-standards.md`、`naming-conventions.md`、`orval.md`、`python-standards.md`、`rust-standards.md` の frontmatter を実際のディレクトリに合わせる。使わない言語の rules は削除を提案する。`paths:` の無い rules（`agents.md`, `git-workflow.md`）は常時適用なので触らない
+- **rules の `paths:`**: `clean-architecture.md`、`database.md`、`expo-release.md`、`expo-testing.md`、`frontend-standards.md`、`naming-conventions.md`、`orval.md`、`python-standards.md`、`rust-standards.md` の frontmatter を実際のディレクトリに合わせる。使わない言語の rules は削除を提案する。`paths:` の無い rules（`agents.md`, `git-workflow.md`）は常時適用なので触らない
 - **rules 本文の例示**: サンプルパスやコマンドを実際のものに置き換える。ベースブランチが develop でない場合は `git-workflow.md` を書き換える
 - **`/rv` の振り分け表**: `skills/rv/SKILL.md` のステップ 2 の表のパス例を、実際のレイヤー・API・DB のパスに合わせる（install.sh で展開した場合のみ。プラグインのスキルは編集しない）
 - **agents**（install.sh で導入した場合のみ）: `test-runner.md` のテストコマンド表、各 reviewer の対象パスを実態に合わせる
