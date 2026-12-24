@@ -1,8 +1,7 @@
 ---
 name: skill-create
-description: git の履歴を分析してチームのコーディングパターン（コミット規約・同時に変更されるファイル群・定型ワークフロー）を抽出し、SKILL.md を生成する。
+description: git の履歴を分析してチームのコーディングパターン（コミット規約・同時に変更されるファイル群・定型ワークフロー）を抽出し、SKILL.md を生成する。ユーザーが、履歴からのスキル作りを頼んだときに使う。
 argument-hint: "[--commits N]"
-disable-model-invocation: true
 ---
 
 # /skill-create - ローカルスキル生成
@@ -83,5 +82,5 @@ user-invocable: false
 - 既存の `.claude/rules/` や `CLAUDE.md` と重複する内容は生成しない
 - 推測ではなく、実際のgit履歴に基づいてパターンを抽出する
 - 既存のスキルと名前が衝突しないようにする
-- ビルトインのスラッシュコマンド（`/compact`, `/clear`, `/help` など）は SKILL.md 本文に書いても Claude からは発火できない（ハーネス機能でツールとして提供されていないため）。コンテキスト圧縮が目的なら Agent ツール（`subagent_type=Explore` 等）への委譲で代替する。本文から呼べるのはスキル（`/rv` など）のみ
-- 組み込みコマンド（`/init`, `/review`, `/code-review`, `/security-review` など）と同じ名前は付けない（どちらが呼ばれるか曖昧になるため）
+- SKILL.md の本文から Claude に呼ばせられるのは、スキル（`/rv` など）と、Skill ツールに対応した一部の組み込みコマンド（`/init`、`/security-review` など）。`/compact` などそれ以外の組み込みコマンドは、本文に書いても呼べない。コンテキスト圧縮が目的なら Agent ツール（`subagent_type=Explore` 等）への委譲で代替する
+- 組み込みコマンド（`/init`, `/review`, `/code-review`, `/security-review` など）と同じ名前は付けない（ローカルの端末では自作のスキルが組み込みを置き換え、元のコマンドをその名前で呼べなくなるため。例えば `usage` を作ると `/usage` は自作のスキルになり、組み込みは別名の `/cost` でしか呼べない）

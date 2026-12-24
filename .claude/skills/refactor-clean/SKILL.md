@@ -1,8 +1,7 @@
 ---
 name: refactor-clean
-description: デッドコード・未使用依存を検出し、テストで確認しながら安全に削除する。
+description: デッドコード・未使用依存を検出し、テストで確認しながら安全に削除する。ユーザーが、使われていないコードや依存の整理を頼んだときに使う。
 argument-hint: "[対象ディレクトリ（省略可）]"
-disable-model-invocation: true
 ---
 
 # /refactor-clean

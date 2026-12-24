@@ -7,7 +7,7 @@
 
 - 作業セッション: 最初の依頼に `--orchestrator` を含む会話。Issue ごとにまとめる（サブエージェントの分も含む）
 - オーケストレータ: `/orchestrate` を実行した会話。`--since` より後の呼び出しだけを数える
-- 金額は API の料金に換算した目安。利用上限の計算式とは一致しない
+- 金額は API の料金に換算した目安。古いモデルも現行のモデルの単価で数える。利用上限の計算式とは一致しない
 """
 import argparse
 import glob
@@ -16,19 +16,24 @@ import os
 import re
 from collections import defaultdict
 
-# $/100 万トークン: 入力, キャッシュ書き込み, キャッシュ読み込み, 出力。モデルの価格が変わったら直す
+# $/100 万トークン: 入力, 5 分のキャッシュ書き込み, 1 時間のキャッシュ書き込み, キャッシュ読み込み, 出力。
+# 現行のモデルの単価で、同じ系列の古いモデルもこの単価で数える。モデルの価格が変わったら直す
+# https://platform.claude.com/docs/en/about-claude/pricing
 PRICE = {
-    "fable": (8, 10, 0.8, 40),
-    "opus": (4, 5, 0.4, 20),
-    "sonnet": (2, 2.5, 0.2, 10),
-    "haiku": (1, 1.25, 0.1, 5),
+    "fable": (8, 10, 16, 0.2, 40),
+    "opus": (4, 5, 8, 0.2, 20),
+    "sonnet": (2, 2.5, 4, 0.1, 10),
+    "haiku": (0.1, 0.125, 0.2, 0.01, 0.5),
 }
+# Haiku は、1 回の呼び出しの入力（キャッシュの読み書きを含む）がこの数を超えると、その呼び出し全体が高い単価になる
+HAIKU_LONG_PROMPT = 100_000
+HAIKU_LONG_PRICE = (0.5, 0.625, 1, 0.05, 2.5)
 
 
-def price(model):
+def price(model, prompt=0):
     for name, p in PRICE.items():
         if name in (model or ""):
-            return p
+            return HAIKU_LONG_PRICE if name == "haiku" and prompt > HAIKU_LONG_PROMPT else p
     return None
 
 
@@ -65,14 +70,17 @@ def read(path, since):
                 calls[m.get("id") or e.get("uuid")] = (m["model"], m["usage"])
     total = defaultdict(float)
     for model, u in calls.values():
-        p = price(model)
         i, cw = u.get("input_tokens", 0), u.get("cache_creation_input_tokens", 0)
         cr, o = u.get("cache_read_input_tokens", 0), u.get("output_tokens", 0)
+        # 内訳の無い記録は、すべて 5 分の書き込みとして数える
+        cw1h = (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens", 0)
+        prompt = i + cw + cr
+        p = price(model, prompt)
         total["calls"] += 1
         total["read"] += cr
         total["out"] += o
-        total["peak"] = max(total["peak"], i + cw + cr)
-        total["cost"] += (i * p[0] + cw * p[1] + cr * p[2] + o * p[3]) / 1e6
+        total["peak"] = max(total["peak"], prompt)
+        total["cost"] += (i * p[0] + (cw - cw1h) * p[1] + cw1h * p[2] + cr * p[3] + o * p[4]) / 1e6
     return first or "", orchestrate, total
 
 

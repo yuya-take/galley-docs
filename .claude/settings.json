@@ -46,7 +46,11 @@
       "Bash(git switch:*)",
       "Bash(git rev-list:*)",
       "Bash(git worktree list:*)",
-      "Bash(git worktree add:*)"
+      "Bash(git worktree add:*)",
+      "Bash(gh pr-artifact publish:*)",
+      "Bash(gh pr-artifact list:*)",
+      "Bash(gh pr-artifact view:*)",
+      "Bash(gh extension list:*)"
     ],
     "ask": [
       "Bash(git checkout -- *)",

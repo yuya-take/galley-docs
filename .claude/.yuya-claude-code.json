@@ -6,18 +6,22 @@
     "rust"
   ],
   "files": {
-    "skills/dev/SKILL.md": "fd430fa2f39cd3a7e41852804bcefcf409e0389ebbe9da459232ef20d9505aeb",
+    "skills/dev/SKILL.md": "772091fac0f91dae444ec3bab4beabe7e0573389a7e88dd72b349007f3c52167",
     "skills/explain/SKILL.md": "71d3ee6365c308693441c2a230abeb2f904fbc2f482451a517aafdfeebfd0ff9",
-    "skills/issue-create/SKILL.md": "20ba88031360ad900352705f66475520166e2145046f5be4a346e29ee79738f1",
+    "skills/issue-create/SKILL.md": "5aa37e1913e7a50d29487344decfba5846b097f7a73cf95538bf0b177949cf67",
     "skills/issue-refine/SKILL.md": "a21b141463f42cca27ffd7b62d755cd33d197f85332c3cd633028aacdf960483",
-    "skills/orchestrate/SKILL.md": "c0e2fe02e111101bfeb421b48df75779650fa4ea966954f9723473d109d36d77",
-    "skills/orchestrate/finish.md": "c325d750775b0c2bf2eaafc4cbe8af9f47e087a020b8059400eb20ce9a1b1b84",
-    "skills/orchestrate/resume.md": "479a445516dcc9bb5da62c83a8564f916468db08487c4206bad09a3c2ce3f24d",
-    "skills/orchestrate/status.sh": "fb89c53667173275ad43307f6236550ae9b72459f9dc3d61f2828c91136d4881",
-    "skills/orchestrate/usage.py": "c2318b96405c12c3bbbd3af93b1089277b1db77d68532e5ef4d44e6ea5363468",
-    "skills/pr/SKILL.md": "3b26ea5b8fc8a2d7d1e81541dff86625849311e08601567a62bcf54f137635b2",
-    "skills/setup/SKILL.md": "0e48399e4867c3755b6b09ffb255bacb466c4ddf1bffb5718d8483937f9a2f8c",
-    "skills/skill-create/SKILL.md": "245b7a12ee1eaa45be2250643afe9be2bea9b8cec0b8c85d925c96f0b632a596",
-    "skills/sync/SKILL.md": "d288621eb8f318fc8133896802f8147f9ba2ca0c96fb50999181f861c160a73a"
+    "skills/orchestrate/SKILL.md": "24f352606bda770aa489366fe5f0f91d06bde505d92bc17dff9eda2c5e69a7fc",
+    "skills/orchestrate/auto-merge.md": "7c22fdef5156dcf2c1e4a5a70f4b951ca66b7a4138bd82c717e21c9525e58a13",
+    "skills/orchestrate/finish.md": "887bd88eac796cbd45c99f049cff63e2e027031799559850e204a4ec3b89535b",
+    "skills/orchestrate/merge-check.sh": "5d060abc98c3287dd9cbbb3c09e6b0148a5b21a9b73919285c984d2251add9c6",
+    "skills/orchestrate/no-answer.md": "ddfc424d1585bfd5b6fead0da87f11077c1a0c1b4f80fbd5c1380939006dcad9",
+    "skills/orchestrate/resume.md": "93ee70b5a564e24d7bd0a304753a07713b77829aebfee3b512d5796e12224eb3",
+    "skills/orchestrate/status.sh": "f8f8d0da461e476f7b836feedea16886c4c87491ce3c28aa2f5e38ae5b71d8ad",
+    "skills/orchestrate/usage.py": "58395b82a639728913ec85ac752306206e5d90a98f1b16a335baa025950bf012",
+    "skills/pr/SKILL.md": "c23e6633878f16156199275c0f57f72be27230819077045fe5fed27540296bbd",
+    "skills/pr/page-example.html": "570ed919f7f006217a7b5ccfbe968ae9eb8048f28dfa69e409cf15e2020584c0",
+    "skills/setup/SKILL.md": "244eec1a54964b76b0372e0b9a5d7b622f3b5253c5937d48cc57698d37747273",
+    "skills/skill-create/SKILL.md": "a2305861f548977926cecadda3ce09b4dee3e19d41940e3f7aa280dd0b7b6090",
+    "skills/sync/SKILL.md": "ddbb56d6d529a72b500b1122d709f775a20ebabae6ff0945084f63c03442c2a8"
   }
 }
