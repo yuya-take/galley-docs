@@ -24,21 +24,28 @@ agents=$(claude agents --json --cwd "$root" 2>/dev/null | jq -r '
   | [.id, (.state // ({busy: "working", waiting: "blocked", idle: "done"}[.status // ""]) // .status), .cwd] | @tsv' 2>/dev/null)
 ids=" $(printf '%s\n' "$agents" | cut -f1 | tr '\n' ' ')"
 
+# 見込み・起動・実績の列は、見出しの名前で探す（これらの列が無い、前の版の状態ファイルでも動くように）
 rows=$(awk -F'|' '
+  function cell(i) { return (i && $i != "") ? $i : "—" }
   /^## Issue/ { f = 1; next }
   /^## / { f = 0 }
+  f && /^\|/ { for (i = 2; i <= NF; i++) gsub(/^[ \t]+|[ \t]+$/, "", $i) }
+  f && $2 == "Issue" { for (i = 2; i <= NF; i++) col[$i] = i }
   f && $2 ~ /#[0-9]/ {
-    for (i = 2; i <= 8; i++) gsub(/^[ \t]+|[ \t]+$/, "", $i)
-    printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\n", $2, $3, $4, $5, $6, $7, $8
+    printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", $2, cell(3), cell(4), cell(5), cell(6), cell(7), cell(8),
+      cell(col["見込み"]), cell(col["起動"]), cell(col["実績"])
   }' "$state")
 
-pending=$(awk '/^## 未回答の連絡/ { f = 1; next } /^## / { f = 0 } f && /^- / && !/なし/' "$state" | wc -l | tr -d ' ')
+# 「- なし」「- なし（補足）」の行は数えない
+count() { awk -v h="## $1" 'index($0, h) == 1 { f = 1; next } /^## / { f = 0 } f && /^- / && !/^- *なし *(（.*)?$/' "$state" | wc -l | tr -d ' '; }
+pending=$(count 未回答の連絡)
+assumed=$(count 仮に決めたこと)
 
 YEL=$'\033[38;5;221m' RED=$'\033[38;5;203m' DIM=$'\033[2m' R=$'\033[0m'
 n_work=0 n_block=0 n_idle=0 n_done=0 n_todo=0 n_held=0
-detail=""
+detail="" finished=""
 
-while IFS=$'\t' read -r issue sess model job branch label pr; do
+while IFS=$'\t' read -r issue sess model job branch label pr est start took; do
   [ -n "$issue" ] || continue
   live="" wt=""
   case "$ids" in
@@ -55,7 +62,7 @@ while IFS=$'\t' read -r issue sess model job branch label pr; do
       *)
         if [ "$pr" != "—" ] && [ -n "$pr" ]; then n_done=$((n_done + 1))
         elif [ "$sess" = "—" ] || [ -z "$sess" ]; then n_todo=$((n_todo + 1))
-        else detail="$detail$issue ${model// /} $label$DIM（セッション無し）$R"$'\n'
+        else detail="$detail$issue ${model// /} $label${DIM}（セッション無し）${R}"$'\n'
         fi ;;
     esac
     continue
@@ -73,6 +80,18 @@ while IFS=$'\t' read -r issue sess model job branch label pr; do
   pfile="$root/.orchestrate/progress/${issue#\#}"
   [ -f "$pfile" ] && phase=" · $(head -n 1 "$pfile")"
 
+  # 経過は、起動の時刻（UTC）から数える
+  time=""
+  if [ "$took" != "—" ]; then
+    time=" · 実績 ${took}"
+  elif [ "$start" != "—" ]; then
+    m=$(jq -rn --arg t "$start" '(now - ($t[0:16] + ":00Z" | fromdateiso8601)) / 60 | floor' 2>/dev/null)
+    [ -n "$m" ] && time=" · 経過 ${m} 分"
+  fi
+  if [ "$est" != "—" ]; then
+    [ -n "$time" ] && time="${time} / 見込み ${est}" || time=" · 見込み ${est}"
+  fi
+
   stat=""
   if [ -n "$wt" ] && [ "$wt" != "$root" ] && [ -d "$wt" ] && [ -n "$base" ]; then
     mb=$(git -C "$wt" merge-base "origin/$base" HEAD 2>/dev/null)
@@ -87,7 +106,9 @@ while IFS=$'\t' read -r issue sess model job branch label pr; do
 
   prs=""
   [ -n "$pr" ] && [ "$pr" != "—" ] && prs=" · PR $pr"
-  detail="$detail$issue ${model// /} $shown$phase$DIM$stat$prs$R"$'\n'
+  row="$issue ${model// /} $shown$phase${DIM}$time$stat$prs${R}"$'\n'
+  # 完了して確認を待っているものは、作業中の行が隠れないように後ろへ回す
+  if [ "$took" != "—" ]; then finished="$finished$row"; else detail="$detail$row"; fi
 done <<EOF
 $rows
 EOF
@@ -95,7 +116,8 @@ EOF
 summary=""
 add() { [ "$2" -gt 0 ] && summary="$summary · $1 $2"; }
 add 作業中 "$n_work"; add 入力待ち "$n_block"; add 待機中 "$n_idle"; add 回答待ち "$pending"
+add 仮決め "$assumed"
 add 完了 "$n_done"; add 未着手 "$n_todo"; add 保留 "$n_held"
 
 printf '%sorchestrate %s%s%s\n' "$DIM" "$(date +%H:%M)" "$R" "$summary"
-printf '%s' "$detail" | head -n 8
+printf '%s' "$detail$finished" | head -n 8

@@ -1,8 +1,7 @@
 ---
 name: issue-create
-description: 対話モードでIssueを作成する。コードベースを調査して要件・技術検討事項を一緒に詰める。
+description: 対話モードでIssueを作成する。コードベースを調査して要件・技術検討事項を一緒に詰める。ユーザーが新しい Issue の作成を頼んだときに使う。
 argument-hint: [やりたいことの概要（省略可）]
-disable-model-invocation: true
 ---
 
 # Issue Create
